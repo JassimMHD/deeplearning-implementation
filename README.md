@@ -142,24 +142,29 @@ This is the core of the project. Every phase after this one uses it.
 Current:
 
 ```
-Backpropagation/
+deeplearning-implementation/
 ├── README.md
-└── deeplearning-implementaion/
-    ├── main.py              # 1.3: train the 2→4→1 MLP on XOR
-    ├── hand_crafted_xor.py  # 1.2: XOR written by hand, no learning
-    └── mlp/                 # pure-Python MLP with hand-written backprop
-        ├── activations.py   # Sigmoid (forward + derivative)
-        ├── layers.py        # Dense layer (forward, backward, SGD update)
-        ├── losses.py        # BinaryCrossEntropy
-        ├── network.py       # NeuralNetwork: stacks layers, runs backprop
-        ├── trainer.py       # Trainer: epoch loop, loss history
-        └── data.py          # XOR dataset
+├── CLAUDE.md                        # guidance for Claude Code in this repo
+├── main.py                          # 1.3: train the 2→4→1 MLP on XOR
+├── hand_crafted_xor.py              # 1.2: XOR written by hand, no learning
+├── mlp/                             # pure-Python MLP with hand-written backprop
+│   ├── activations.py               # Sigmoid (forward + derivative)
+│   ├── layers.py                    # Dense layer (forward, backward, SGD update)
+│   ├── losses.py                    # BinaryCrossEntropy
+│   ├── network.py                   # NeuralNetwork: stacks layers, runs backprop
+│   ├── trainer.py                   # Trainer: epoch loop, loss history
+│   └── data.py                      # XOR dataset
+├── forwardpass_and_loss.py          # single neuron: y = w*x + b, squared-error loss
+├── backword_pass_weight_update.py   # single neuron: hand-derived gradients + one update
+├── q2.py                            # gradient-descent update exercise
+├── skills/SKILL.md                  # Socratic tutor skill used for study sessions
+└── cnn_tutor_progress.md            # saved progress from the CNN tutoring sessions
 ```
 
 Planned (grows as milestones are completed):
 
 ```
-Backpropagation/
+deeplearning-implementation/
 ├── README.md
 ├── 00-ml-fundamentals/
 ├── 01-neuron-to-backprop/
@@ -178,9 +183,9 @@ Backpropagation/
 The early milestones use **only the Python standard library**.
 
 ```bash
-# Requires Python 3.8+
-cd deeplearning-implementaion
-python main.py
+# Requires Python 3.8+. Run from the repo root.
+python main.py               # 1.3: train the MLP on XOR
+python hand_crafted_xor.py   # 1.2: XOR without learning
 ```
 
 Expected output (XOR learned by a 2→4→1 network):
